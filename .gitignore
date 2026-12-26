@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# CMake and C++
+build/
+cmake-build-*/
+out/
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.pdb
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Datasets and model outputs
+data/*
+!data/.gitkeep
+*.tif
+*.tiff
+*.jp2
+*.h5
+*.pt
+*.pth
+*.onnx
+models/
+outputs/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
