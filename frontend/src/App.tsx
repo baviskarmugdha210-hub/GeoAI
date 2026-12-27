@@ -1,7 +1,42 @@
 
-import MapView from "./components/MapView";
+import { useState } from "react";
+import Overview from "./pages/Overview";
+import SatelliteImagery from "./pages/SatelliteImagery";
+import SpatialAnalytics from "./pages/SpatialAnalytics";
+import AIModels from "./pages/AIModels";
+
+type Page =
+  | "Overview"
+  | "Satellite Imagery"
+  | "Spatial Analytics"
+  | "AI Models";
 
 function App() {
+  const [activePage, setActivePage] = useState<Page>("Overview");
+
+  function renderPage() {
+    switch (activePage) {
+      case "Satellite Imagery":
+        return <SatelliteImagery />;
+
+      case "Spatial Analytics":
+        return <SpatialAnalytics />;
+
+      case "AI Models":
+        return <AIModels />;
+
+      default:
+        return <Overview />;
+    }
+  }
+
+  const navigation: { name: Page; icon: string }[] = [
+    { name: "Overview", icon: "🌍" },
+    { name: "Satellite Imagery", icon: "🛰️" },
+    { name: "Spatial Analytics", icon: "📊" },
+    { name: "AI Models", icon: "🤖" },
+  ];
+
   return (
     <main className="dashboard">
       <aside className="sidebar">
@@ -15,10 +50,18 @@ function App() {
 
         <div className="sidebar-section">
           <p className="section-label">WORKSPACE</p>
-          <button className="nav-item active">🌍 Overview</button>
-          <button className="nav-item">🛰️ Satellite Imagery</button>
-          <button className="nav-item">📊 Spatial Analytics</button>
-          <button className="nav-item">🤖 AI Models</button>
+
+          {navigation.map((item) => (
+            <button
+              key={item.name}
+              className={`nav-item ${
+                activePage === item.name ? "active" : ""
+              }`}
+              onClick={() => setActivePage(item.name)}
+            >
+              {item.icon} {item.name}
+            </button>
+          ))}
         </div>
 
         <div className="sidebar-footer">
@@ -31,32 +74,13 @@ function App() {
         <header className="topbar">
           <div>
             <p className="eyebrow">GEOSPATIAL WORKSPACE</p>
-            <h1>Overview</h1>
+            <h1>{activePage}</h1>
           </div>
+
           <div className="topbar-tag">DEVELOPMENT VERSION</div>
         </header>
 
-        <section className="welcome-section">
-          <div>
-            <h2>Explore your world.</h2>
-            <p>
-              Monitor satellite data, analyse geographical patterns,
-              and discover insights with AI.
-            </p>
-          </div>
-        </section>
-
-        <section className="map-panel">
-          <div className="panel-header">
-            <div>
-              <h2>Interactive Map</h2>
-              <p>Explore geographical locations</p>
-            </div>
-            <span className="live-label">● MAP ACTIVE</span>
-          </div>
-
-          <MapView />
-        </section>
+        {renderPage()}
       </section>
     </main>
   );
